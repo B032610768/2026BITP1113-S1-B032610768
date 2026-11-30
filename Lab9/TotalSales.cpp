@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+//declare the size declarator for array as constant
+const int PERSON = 3, MONTH = 4;
+int main()
+{
+	string name[PERSON];
+	int sales[PERSON][MONTH];
+	int total;
+
+	for (int row = 0;row < PERSON;row++) {
+		cout << "Salesperson name: ";
+		getline(cin, name[row]);
+		for (int col = 0;col < MONTH;col++) {
+			cout << "Sales Month " << col + 1 << ": ";
+			cin >> sales[row][col];
+		}
+		cout << endl;
+		cin.ignore(); //clear char from input buffer
+	}
+
+	cout << "--------------SUMMARY--------------\n";
+	for (int row = 0;row < PERSON;row++) {
+		cout << "Total sales (" << name[row] << ") is ";
+		total = 0;
+		for (int col = 0;col<MONTH;col++) {
+			total += sales[row][col];
+		}
+		cout << total << endl;
+
+	}
+	return 0;
+}
