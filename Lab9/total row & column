@@ -1,1 +1,31 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
 
+int main()
+{
+   int total;
+    int d[3][4]={{1,2,3,4,},
+                 {10,20,30,40},
+                 {100,200,300,400}};                 
+
+    cout<<"total setiap row"<<endl;
+    for (int r=0;r<3;r++)  //count row first
+    {
+        total=0; //clean back to 0
+        for (int c=0;c<4;c++) //first row, then plus 0123 column
+        total+=d[r][c]; //dr0+dr1+dr2+dr3
+        cout<<"row "<<r+1<<" = "<<total<<endl;
+    }
+    
+    cout<<"\ntotal setiap column"<<endl;
+    for (int c=0;c<4;c++) //count column first
+    {
+        total=0;
+        for (int r=0;r<3;r++) //first column, then plus 012 row
+        total+=d[r][c]; //d0c+d1c+d2c
+        cout<<"column "<<c+1<<" = "<<total<<endl;
+    }
+    
+    return 0; 
+}
